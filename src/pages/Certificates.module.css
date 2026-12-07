@@ -1,0 +1,39 @@
+.list {
+  border-top: 1px solid var(--section-rule);
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem 1.5rem;
+  padding-block: .9rem;
+  border-bottom: 1px solid var(--section-rule);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .85rem;
+}
+
+.heading h3 {
+  font-size: 1.05rem;
+}
+
+.provider {
+  color: var(--section-sage);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.description {
+  margin-top: .3rem;
+  color: var(--section-muted);
+  font-size: .9rem;
+}
+
+.link {
+  flex: none;
+}

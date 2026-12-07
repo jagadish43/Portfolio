@@ -1,19 +1,10 @@
-import { useTheme } from "../context/ThemeContext";
-
-const Footer = () => {
-  const { currentTheme } = useTheme();
+﻿export default function Footer() {
   return (
-    <footer
-      style={{
-        backgroundColor: currentTheme.background,
-        color: currentTheme.textSecondary,
-        borderTop: `1px solid ${currentTheme.border}`,
-      }}
-      className="py-6 text-center"
-    >
-      © 2026 Jagadish.
+    <footer className="portfolio-footer">
+      <div>
+        <span>&copy; 2026 Jagadish G.</span>
+        <a href="#home">Back to top</a>
+      </div>
     </footer>
   );
-};
-
-export default Footer;
+}

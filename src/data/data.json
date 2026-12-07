@@ -9,7 +9,7 @@
     "intro": "Building web, mobile, and automated solutions that solve real problems."
   },
   "about": {
-    "intro": "I’m a Full Stack Developer with 1+ years of experience in building SaaS web applications, automation tools, and mobile apps. I’m passionate about solving real-world problems through clean, efficient, and scalable code. My strengths include a strong foundation in Data Structures and Algorithms (DSA) and hands-on experience with modern development frameworks. Currently, I’m upskilling in Flutter and exploring AI-powered automation to enhance productivity and streamline daily workflows.",
+    "intro": "I’m a software developer at Pixart Technologies. I split my time between web apps, mobile apps, and Python automation. Right now, I’m learning Flutter.",
     "skills": [
       {
         "category": "Programming",
@@ -37,9 +37,9 @@
       }
     ],
     "education": [
-      "B.Tech in Computer Science and Engineering — Viswam Engineering College (2020 – 2024)",
-      "Intermediate (MPC) — Krishna Reddy Junior College (2018 – 2020)",
-      "Secondary School — Hope E.M. School (2014 – 2018)"
+      { "qualification": "B.Tech in Computer Science and Engineering", "school": "Viswam Engineering College", "period": "2020–2024" },
+      { "qualification": "Intermediate (MPC)", "school": "Krishna Reddy Junior College", "period": "2018–2020" },
+      { "qualification": "Secondary School", "school": "Hope E.M. School", "period": "2014–2018" }
     ]
   },
   "experience": [
@@ -58,8 +58,7 @@
       "company": "Codegnan",
       "period": "May 2024 - Sep 2024",
       "points": [
-        "Learned full-stack development with Python/Django and MySQL.",
-        "Built clean, scalable web applications integrating frontend and backend."
+        "Built web apps with Django and connected them to MySQL."
       ]
     },
     {
@@ -67,8 +66,7 @@
       "company": "1Stop.ai",
       "period": "Jan 2024 - Mar 2024",
       "points": [
-        "Developed responsive to-do list web app using HTML, CSS, JS, and Bootstrap.",
-        "Enhanced skills in interactive frontend development."
+        "Built a to-do list that works on mobile and desktop using JavaScript and Bootstrap."
       ]
     }
   ],
@@ -76,37 +74,57 @@
     "main": [
       {
         "title": "Interactive To-Do Application",
-        "desc": "A responsive To-Do List app that lets users add, edit, delete, and mark tasks as done, featuring a modern, vibrant UI with smooth interactive elements for a user-friendly experience.",
+        "images": [
+          { "src": "projects/todo-checklist.jpg", "alt": "Paper checklist with a pencil" },
+          { "src": "projects/todo-board.jpg", "alt": "Task board with three columns of notes" }
+        ],
+        "desc": "I built this during my frontend internship. You can add, edit, delete, and check off tasks on a phone or desktop.",
         "tech": ["HTML", "CSS", "JavaScript", "Bootstrap"],
         "github": "https://github.com/jagadish43/To-Do-List",
         "live": "https://jagadish43.github.io/To-Do-List/"
       },
       {
         "title": "Weather Dashboard",
-        "desc": "Implemented real-time weather updates by integrating OpenWeather API, ensuring accurate forecasts and a dynamic, responsive UI for users.",
+        "images": [
+          { "src": "projects/weather-forecast.jpg", "alt": "Weather forecast with sun, clouds, and trend lines" },
+          { "src": "projects/weather-radar.jpg", "alt": "Rain radar illustrated on a phone" }
+        ],
+        "desc": "A small dashboard that pulls current weather and forecast data from OpenWeather.",
         "tech": ["JavaScript", "API Integration", "HTML", "CSS"],
-        "github": "https://github.com/yourusername/weather-dashboard",
+        "github": "https://github.com/jagadish43/Weather-Dashboard",
         "live": "https://jagadish43.github.io/Weather-Dashboard/"
       }
     ],
     "minor": [
       {
         "title": "Turtle shapes Gallery",
-        "desc": "A Python project using the Turtle graphics module to create interactive geometric drawings based on user-selected shapes.",
+        "images": [
+          { "src": "projects/turtle-spirograph.jpg", "alt": "Turtle drawing a spirograph pattern" },
+          { "src": "projects/turtle-geometric.jpg", "alt": "Geometric turtle drawing on grid paper" }
+        ],
+        "desc": "Pick a shape and watch Python’s Turtle module draw it.",
         "tech": ["Python"],
         "github": "https://github.com/jagadish43/Turtle_shapes_Gallery",
         "live": ""
       },
       {
         "title": "Madlibs Generator",
-        "desc": "A Python-based Madlibs Generator that randomly selects a story, takes user inputs for placeholders, and creates a fun, customized story.",
+        "images": [
+          { "src": "projects/madlibs-typewriter.jpg", "alt": "Typewriter with an illustrated story" },
+          { "src": "projects/madlibs-story.jpg", "alt": "Stack of illustrated story cards and a pencil" }
+        ],
+        "desc": "The script picks a story at random and asks you for the words to fill in the blanks.",
         "tech": ["Python"],
         "github": "https://github.com/jagadish43/Madlibs_Generator",
         "live": ""
       },
       {
         "title": "Math Timed",
-        "desc": "A Python-based quiz game that generates random arithmetic problems, challenges users with 10 questions, and tracks completion time for a fun math practice experience.",
+        "images": [
+          { "src": "projects/math-timer.jpg", "alt": "Timer surrounded by arithmetic symbols" },
+          { "src": "projects/math-worksheet.jpg", "alt": "Stopwatch next to an arithmetic worksheet" }
+        ],
+        "desc": "A short Python quiz that times you as you work through ten arithmetic problems.",
         "tech": ["Python"],
         "github": "https://github.com/jagadish43/Math_timed",
         "live": ""
@@ -141,7 +159,7 @@
     {
       "title": "Machine Learning",
       "provider": "D3 Solutions",
-      "desc": "Worked on understanding end-to-end machine learning workflows by applying Python-based data preprocessing and model development on real-world datasets.",
+      "desc": "Python-based data preprocessing and model development on real-world datasets.",
       "img": "Images/ML.png"
     }
   ],

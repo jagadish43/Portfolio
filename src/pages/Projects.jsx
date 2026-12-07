@@ -1,166 +1,93 @@
-import { useTheme } from "../context/ThemeContext";
-import { Code, ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Github } from "lucide-react";
+import { useState } from "react";
+import EditorialSection from "../components/EditorialSection";
 import data from "../data/data.json";
+import { toPublicPath } from "../utils/publicPath";
 
-const Projects = () => {
-  const { currentTheme } = useTheme();
+const projects = [...data.projects.main, ...data.projects.minor];
+const initialProjectCount = 3;
 
-  const { main: projects, minor: minorProjects } = data.projects;
+function ProjectImages({ images, title }) {
+  const [active, setActive] = useState(0);
+  const count = images.length;
 
-  const orangeMain = "#FF8C00"; // main orange
-  const orangeLight = "#FFA94D"; // lighter shade
+  function move(direction) {
+    setActive((index) => (index + direction + count) % count);
+  }
 
   return (
-    <section
-      id="projects"
-      style={{
-        backgroundColor: currentTheme.cardBg,
-        color: currentTheme.textPrimary,
-      }}
-      className="py-20"
-    >
-      <div className="container mx-auto px-6">
-        <h2
-          style={{ color: currentTheme.heading }}
-          className="text-4xl md:text-5xl font-bold text-center mb-12"
-        >
-          Projects
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
-          {projects.map((p, i) => (
-            <div
-              key={i}
-              style={{
-                backgroundColor: currentTheme.background,
-                borderColor: currentTheme.border,
-              }}
-              className="rounded-xl border p-6 shadow hover:shadow-lg transition"
-            >
-              <div
-                className="mb-4 flex items-center gap-2 font-semibold"
-                style={{ color: orangeMain }}
-              >
-                <Code size={20} />
-                {p.title}
-              </div>
-
-              <p style={{ color: currentTheme.textSecondary }}>{p.desc}</p>
-
-              {/* Skills as normal text */}
-              <div className="mt-4 text-sm">
-                <strong style={{ color: "black" }}>Skills:</strong>{" "}
-                <span style={{ color: currentTheme.textSecondary }}>
-                  {p.tech.join(", ")}
-                </span>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex gap-3 mt-6 justify-end">
-                <a
-                  href={p.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    backgroundColor: orangeLight,
-                    color: "#fff",
-                  }}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium hover:opacity-90 transition"
-                >
-                  <Github size={16} /> Source
-                </a>
-                <a
-                  href={p.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    backgroundColor: orangeMain,
-                    color: "#fff",
-                  }}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium hover:opacity-90 transition"
-                >
-                  <ExternalLink size={16} /> View
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* 🧩 Minor Projects */}
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 justify-items-center">
-          {minorProjects.map((m, i) => (
-            <div
-              key={i}
-              style={{
-                backgroundColor: currentTheme.background,
-                borderColor: currentTheme.border,
-              }}
-              className="rounded-2xl border p-4 shadow-sm hover:shadow-md transition transform hover:-translate-y-1 w-full sm:w-56"
-            >
-              <div
-                className="flex items-center gap-2 mb-2 font-medium text-sm"
-                style={{ color: orangeMain }}
-              >
-                <Code size={16} />
-                {m.title}
-              </div>
-
-              <p
-                className="text-xs leading-snug"
-                style={{ color: currentTheme.textSecondary }}
-              >
-                {m.desc}
-              </p>
-
-              {/* Skills */}
-              <div className="mt-2 text-xs">
-                <strong style={{ color: "black" }}>Skills:</strong>{" "}
-                <span style={{ color: currentTheme.textSecondary }}>
-                  {m.tech.join(", ")}
-                </span>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex gap-2 mt-4 justify-between">
-                <a
-                  href={m.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    backgroundColor: orangeLight,
-                    color: "#fff",
-                  }}
-                  className="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium hover:opacity-90 transition"
-                >
-                  <Github size={12} /> Source
-                </a>
-                
-                {m.live && m.live.trim() !== "" ? (
-                  <a
-                    href={m.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      backgroundColor: orangeMain,
-                      color: "#fff",
-                    }}
-                    className="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium hover:opacity-90 transition"
-                  >
-                    <ExternalLink size={12} /> View
-                  </a>
-                ) : (
-                  <span className="text-gray-400 text-xs italic">
-                  </span>
-                )}
-
-              </div>
-            </div>
+    <div className="project-gallery" role="group" aria-label={`Illustrations for ${title}`}>
+      <div className="project-gallery-window">
+        <div className="project-gallery-track" style={{ transform: `translateX(-${active * 100}%)` }}>
+          {images.map((image, index) => (
+            <img key={image.src} src={toPublicPath(image.src)} alt={image.alt}
+              aria-hidden={index !== active} loading="lazy" decoding="async" />
           ))}
         </div>
       </div>
-    </section>
+      {count > 1 && (
+        <div className="project-gallery-controls">
+          <button type="button" onClick={() => move(-1)} aria-label={`Previous image for ${title}`}>
+            <ChevronLeft size={17} aria-hidden="true" />
+          </button>
+          <span aria-live="polite">{active + 1} / {count}</span>
+          <button type="button" onClick={() => move(1)} aria-label={`Next image for ${title}`}>
+            <ChevronRight size={17} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+    </div>
   );
-};
+}
 
-export default Projects;
+function Project({ project }) {
+  const { title, desc, tech, github, live, images } = project;
+
+  return (
+    <article className={images?.length ? "project project--with-gallery" : "project"}>
+      <div className="project-copy">
+        <h3>{title}</h3>
+        <p>{desc}</p>
+        <p className="project-tech">{tech.join(" · ")}</p>
+        {(live?.trim() || github?.trim()) && (
+          <div className="project-links">
+            {live?.trim() && (
+              <a className="portfolio-link project-demo" href={live} target="_blank" rel="noreferrer" aria-label={`Live demo for ${title}`}>
+                Live demo <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+            {github?.trim() && (
+              <a className="portfolio-link" href={github} target="_blank" rel="noreferrer" aria-label={`Source code for ${title}`}>
+                <Github size={15} aria-hidden="true" /> Source code
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+      {images?.length > 0 && <ProjectImages images={images} title={title} />}
+    </article>
+  );
+}
+
+export default function Projects() {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <EditorialSection id="projects" title="Projects">
+      <div className="project-list">
+        {projects.slice(0, initialProjectCount).map((project) => <Project key={project.title} project={project} />)}
+      </div>
+      {projects.length > initialProjectCount && (
+        <>
+          <div id="additional-projects" hidden={!expanded}>
+            {expanded && projects.slice(initialProjectCount).map((project) => <Project key={project.title} project={project} />)}
+          </div>
+          <button type="button" className="portfolio-pill project-toggle" aria-expanded={expanded}
+            aria-controls="additional-projects" onClick={() => setExpanded(!expanded)}>
+            {expanded ? "View fewer projects" : "View more projects"}
+          </button>
+        </>
+      )}
+    </EditorialSection>
+  );
+}

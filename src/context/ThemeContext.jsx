@@ -1,7 +1,6 @@
-import { createContext, useContext, useState } from "react";
+import { useState } from "react";
 import { lightTheme, darkTheme } from "../theme";
-
-const ThemeContext = createContext();
+import { ThemeContext } from "./useTheme";
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState("light");
@@ -11,7 +10,7 @@ export const ThemeProvider = ({ children }) => {
 
   return (
     <ThemeContext.Provider value={{ theme, currentTheme, toggleTheme }}>
-      <div
+      <div data-theme={theme}
         style={{
           backgroundColor: currentTheme.background,
           color: currentTheme.textPrimary,
@@ -22,10 +21,4 @@ export const ThemeProvider = ({ children }) => {
       </div>
     </ThemeContext.Provider>
   );
-};
-
-export const useTheme = () => {
-  const context = useContext(ThemeContext);
-  if (!context) throw new Error("useTheme must be used within ThemeProvider");
-  return context;
 };

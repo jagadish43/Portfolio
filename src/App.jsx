@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+﻿import { useEffect, useState } from "react";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
 import Home from "./pages/Home";
@@ -8,88 +8,52 @@ import Projects from "./pages/Projects";
 import Certificates from "./pages/Certificates";
 import Contact from "./pages/Contact";
 
-const sectionIds = ["home", "about", "experience", "projects", "certificates", "contact"];
+const sections = [
+  ["home", Home],
+  ["about", About],
+  ["experience", Experience],
+  ["projects", Projects],
+  ["certificates", Certificates],
+  ["contact", Contact],
+];
 
-const useActiveSection = (ids) => {
-  const [activeSection, setActiveSection] = useState(ids[0]);
-  const observer = useRef(null);
+export default function App() {
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
-    observer.current = new IntersectionObserver(
-      (entries) => {
-        let mostVisibleSection = activeSection;
-        let maxRatio = 0;
+    const targets = sections.map(([id]) => document.getElementById(id));
+    function updateActiveSection() {
+      const headerOffset = document.querySelector(".editorial-header").getBoundingClientRect().bottom + 4;
+      const current = targets.findLast((target) => target.getBoundingClientRect().top <= headerOffset);
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActiveSection(atBottom ? "contact" : current?.id ?? "home");
+    }
 
-        entries.forEach((entry) => {
-          if (entry.intersectionRatio > maxRatio) {
-            maxRatio = entry.intersectionRatio;
-            mostVisibleSection = entry.target.id;
-          }
-        });
-
-        if (mostVisibleSection !== activeSection) {
-          setActiveSection(mostVisibleSection);
-        }
-      },
-      {
-        root: null,
-        threshold: [0.2, 0.4, 0.6, 0.8], 
-      }
-    );
-
-    ids.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.current?.observe(element);
-    });
-
+    const initialTarget = targets.find((target) => "#" + target.id === window.location.hash);
+    initialTarget?.scrollIntoView({ behavior: "instant" });
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
     return () => {
-      observer.current?.disconnect();
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
     };
-  }, [ids, activeSection]);
-
-  return activeSection;
-};
-
-function App() {
-  const activeSection = useActiveSection(sectionIds);
-
-  const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  }, []);
 
   return (
-    <div className="bg-transparent from-gray-900 via-gray-900/95 to-black text-white min-h-screen overflow-x-hidden">
-      <Navbar scrollToSection={scrollToSection} activeSection={activeSection} />
-
-      <div className="pt-20"> 
-        <section id="home">
-          <Home scrollToSection={scrollToSection} />
-        </section>
-
-        <section id="about">
-          <About />
-        </section>
-
-        <section id="experience">
-          <Experience />
-        </section>
-
-        <section id="projects">
-          <Projects />
-        </section>
-
-        <section id="certificates">
-          <Certificates />
-        </section>
-
-        <section id="contact">
-          <Contact />
-        </section>
-      </div>
-
+    <div className="portfolio-shell">
+      <Navbar activeSection={activeSection} />
+      <main>
+        {sections.map((section) => {
+          const [id, Section] = section;
+          return (
+            <section key={id} id={id} aria-labelledby={id + "-heading"}>
+              <Section />
+            </section>
+          );
+        })}
+      </main>
       <Footer />
     </div>
   );
 }
-
-export default App;
